@@ -20,21 +20,22 @@ QtObject {
         { name: "Green", light: "#16A34A", dark: "#4ADE80" }
     ]
     readonly property color accent: accents[Math.max(0, Math.min(accentIndex, accents.length - 1))][dark ? "dark" : "light"]
-    readonly property color accentText: dark ? "#0B0D12" : "#FFFFFF"
-    readonly property color accentSoft: Qt.alpha(accent, dark ? 0.18 : 0.12)
+    readonly property color accentText: dark ? "#141414" : "#FFFFFF"
+    /// Seçili satır ve işlem tuşu zemini. Koyu temada nötr gri kalır; vurgu yalnızca yazı ve ikondadır.
+    readonly property color accentSoft: dark ? "#434343" : Qt.alpha(accent, 0.12)
 
-    readonly property color background: dark ? "#0E1014" : "#F3F4F7"
-    readonly property color surface: dark ? "#16191F" : "#FFFFFF"
-    readonly property color surfaceRaised: dark ? "#1D2129" : "#F8F9FB"
-    readonly property color border: dark ? "#272C36" : "#E3E6EC"
-    readonly property color text: dark ? "#ECEFF4" : "#151922"
-    readonly property color textMuted: dark ? "#8C94A6" : "#6A7285"
+    readonly property color background: dark ? "#242424" : "#F3F4F7"
+    readonly property color surface: dark ? "#2C2C2C" : "#FFFFFF"
+    readonly property color surfaceRaised: dark ? "#343434" : "#F8F9FB"
+    readonly property color border: dark ? "#414141" : "#E3E6EC"
+    readonly property color text: dark ? "#EEEEEE" : "#151922"
+    readonly property color textMuted: dark ? "#A3A3A3" : "#6A7285"
     readonly property color danger: dark ? "#FF7A7A" : "#D92D20"
 
-    readonly property color keyNumber: dark ? "#232832" : "#FFFFFF"
-    readonly property color keyFunction: dark ? "#1A1E26" : "#E9ECF2"
+    readonly property color keyNumber: dark ? "#383838" : "#FFFFFF"
+    readonly property color keyFunction: dark ? "#2F2F2F" : "#E9ECF2"
     readonly property color keyOperator: accentSoft
-    readonly property color segmentSelected: dark ? "#323947" : "#FFFFFF"
+    readonly property color segmentSelected: dark ? "#4D4D4D" : "#FFFFFF"
     readonly property color keyPressedOverlay: dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.06)
 
     readonly property var curveColors: dark

@@ -40,13 +40,13 @@ jobs:
           cache: true
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=dist
 
       - name: Build
         run: cmake --build build
 
       - name: Package
-        run: cmake --install build --prefix dist
+        run: cmake --install build
 
       - uses: actions/upload-artifact@v4
         with:

@@ -38,9 +38,9 @@ Requirements: CMake 3.25+, Ninja, a C++20 compiler, Qt 6.9+ (tried with 6.12.1; 
 
 ```bash
 export QT_ROOT=~/Qt/6.12.1/macos
-cmake --preset release
+cmake --preset release -DCMAKE_INSTALL_PREFIX:PATH=dist
 cmake --build --preset release
-cmake --install build/release --prefix dist
+cmake --install build/release
 ```
 
 ### Android

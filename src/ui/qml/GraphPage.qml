@@ -124,7 +124,7 @@ Item {
                 controller: page.graph
                 curveColors: Theme.curveColors
                 axisColor: Theme.textMuted
-                gridColor: Theme.dark ? "#262B35" : "#E6E9EF"
+                gridColor: Theme.dark ? "#3D3D3D" : "#E6E9EF"
                 labelColor: Theme.textMuted
                 backgroundColor: Theme.surface
                 decimalSeparator: page.app.settings.decimalSeparator
