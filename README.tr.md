@@ -38,7 +38,7 @@ Gerekenler: CMake 3.25+, Ninja, C++20 derleyicisi, Qt 6.9+ (6.12.1 ile denendi; 
 
 ```bash
 export QT_ROOT=~/Qt/6.12.1/macos
-cmake --preset release -DCMAKE_INSTALL_PREFIX:PATH=dist
+cmake --preset release
 cmake --build --preset release
 cmake --install build/release
 ```
