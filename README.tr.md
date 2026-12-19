@@ -6,9 +6,9 @@
 
 Windows, macOS, Linux, Android ve iOS için modern bir hesap makinesi.<br>Tek kod tabanıyla, Qt 6 ve C++20 ile yazıldı.
 
-[![Build](https://github.com/emrahatalay/my-calculator/actions/workflows/build.yml/badge.svg)](https://github.com/emrahatalay/my-calculator/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/emrahatalay/my-calculator)](https://github.com/emrahatalay/my-calculator/releases/latest)
-[![License](https://img.shields.io/github/license/emrahatalay/my-calculator)](LICENSE)
+[![Build](https://github.com/emrahatalay/calcista/actions/workflows/build.yml/badge.svg)](https://github.com/emrahatalay/calcista/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/emrahatalay/calcista)](https://github.com/emrahatalay/calcista/releases/latest)
+[![License](https://img.shields.io/github/license/emrahatalay/calcista)](LICENSE)
 
 [English](README.md) | **Türkçe**
 
@@ -20,10 +20,10 @@ Windows, macOS, Linux, Android ve iOS için modern bir hesap makinesi.<br>Tek ko
 
 | Sistem | Intel / AMD (x64) | ARM64 |
 |---|---|---|
-| **Windows** 10 (1809+), 11 | [x64 .zip](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Windows-x64.zip) | [ARM64 .zip (Windows 11)](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Windows-arm64.zip) |
-| **macOS** 14.4+ | [Intel .dmg](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-macOS-x64.dmg) | [Apple M serisi .dmg](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-macOS-arm64.dmg) |
-| **Linux** (Ubuntu 24.04+) | [x64 .tar.gz](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Linux-x64.tar.gz) | [ARM64 .tar.gz](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Linux-arm64.tar.gz) |
-| **Android** 9+ | – | [ARM64 .apk](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Android-arm64.apk) |
+| **Windows** 10 (1809+), 11 | [x64 .zip](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Windows-x64.zip) | [ARM64 .zip (Windows 11)](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Windows-arm64.zip) |
+| **macOS** 14.4+ | [Intel .dmg](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-macOS-x64.dmg) | [Apple M serisi .dmg](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-macOS-arm64.dmg) |
+| **Linux** (Ubuntu 24.04+) | [x64 .tar.gz](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Linux-x64.tar.gz) | [ARM64 .tar.gz](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Linux-arm64.tar.gz) |
+| **Android** 9+ | – | [ARM64 .apk](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Android-arm64.apk) |
 
 - **Windows:** zip'i aç, `bin\Calculator.exe` dosyasını çalıştır. SmartScreen çıkarsa *Ek bilgi → Yine de çalıştır* de.
 - **macOS:** uygulamayı Applications klasörüne sürükle. Apple onayından geçmediği için ilk açılış engellenir; *Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç* ile izin ver.

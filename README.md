@@ -6,9 +6,9 @@
 
 A modern calculator for Windows, macOS, Linux, Android and iOS.<br>Built with Qt 6 and C++20 from a single code base.
 
-[![Build](https://github.com/emrahatalay/my-calculator/actions/workflows/build.yml/badge.svg)](https://github.com/emrahatalay/my-calculator/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/emrahatalay/my-calculator)](https://github.com/emrahatalay/my-calculator/releases/latest)
-[![License](https://img.shields.io/github/license/emrahatalay/my-calculator)](LICENSE)
+[![Build](https://github.com/emrahatalay/calcista/actions/workflows/build.yml/badge.svg)](https://github.com/emrahatalay/calcista/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/emrahatalay/calcista)](https://github.com/emrahatalay/calcista/releases/latest)
+[![License](https://img.shields.io/github/license/emrahatalay/calcista)](LICENSE)
 
 **English** | [Türkçe](README.tr.md)
 
@@ -20,10 +20,10 @@ A modern calculator for Windows, macOS, Linux, Android and iOS.<br>Built with Qt
 
 | System | Intel / AMD (x64) | ARM64 |
 |---|---|---|
-| **Windows** 10 (1809+), 11 | [x64 .zip](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Windows-x64.zip) | [ARM64 .zip (Windows 11)](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Windows-arm64.zip) |
-| **macOS** 14.4+ | [Intel .dmg](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-macOS-x64.dmg) | [Apple silicon (M series) .dmg](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-macOS-arm64.dmg) |
-| **Linux** (Ubuntu 24.04+) | [x64 .tar.gz](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Linux-x64.tar.gz) | [ARM64 .tar.gz](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Linux-arm64.tar.gz) |
-| **Android** 9+ | – | [ARM64 .apk](https://github.com/emrahatalay/my-calculator/releases/latest/download/Calculator-Android-arm64.apk) |
+| **Windows** 10 (1809+), 11 | [x64 .zip](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Windows-x64.zip) | [ARM64 .zip (Windows 11)](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Windows-arm64.zip) |
+| **macOS** 14.4+ | [Intel .dmg](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-macOS-x64.dmg) | [Apple silicon (M series) .dmg](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-macOS-arm64.dmg) |
+| **Linux** (Ubuntu 24.04+) | [x64 .tar.gz](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Linux-x64.tar.gz) | [ARM64 .tar.gz](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Linux-arm64.tar.gz) |
+| **Android** 9+ | – | [ARM64 .apk](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Android-arm64.apk) |
 
 - **Windows:** extract the zip and run `bin\Calculator.exe`. If SmartScreen appears, choose *More info → Run anyway*.
 - **macOS:** drag the app to Applications. The app is not notarized by Apple, so the first launch is blocked; allow it under *System Settings → Privacy & Security → Open Anyway*.
