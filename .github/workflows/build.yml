@@ -3,6 +3,7 @@ name: Build
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -17,10 +18,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Linux, os: ubuntu-24.04, qt: 6.12.1 }
           # aqtinstall 3.3, Windows'ta Qt 6.11 ve sonrasının klasör düzenini tanımıyor.
-          - { name: Windows, os: windows-2022, qt: 6.10.2 }
-          - { name: macOS, os: macos-15, qt: 6.12.1 }
+          - { name: Windows-x64, os: windows-2022, qt: 6.10.2, host: windows, arch: win64_msvc2022_64, msvc: x64 }
+          - { name: Windows-arm64, os: windows-11-arm, qt: 6.10.2, host: windows_arm64, arch: win64_msvc2022_arm64, msvc: arm64 }
+          - { name: macOS-arm64, os: macos-15, qt: 6.12.1, host: mac, arch: clang_64, osx: arm64 }
+          - { name: macOS-x64, os: macos-15, qt: 6.12.1, host: mac, arch: clang_64, osx: x86_64 }
+          - { name: Linux-x64, os: ubuntu-24.04, qt: 6.12.1, host: linux, arch: linux_gcc_64 }
+          - { name: Linux-arm64, os: ubuntu-24.04-arm, qt: 6.12.1, host: linux_arm64, arch: linux_gcc_arm64 }
+    env:
+      PACKAGE: Calculator-${{ matrix.name }}
+      CMAKE_OSX_ARCHITECTURES: ${{ matrix.osx }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,10 +40,14 @@ jobs:
       - name: Set up MSVC
         if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.msvc }}
 
       - uses: jurplel/install-qt-action@v4
         with:
           version: ${{ matrix.qt }}
+          host: ${{ matrix.host }}
+          arch: ${{ matrix.arch }}
           cache: true
 
       - name: Configure
@@ -45,10 +56,56 @@ jobs:
       - name: Build
         run: cmake --build --preset release
 
-      - name: Package
+      - name: Install
         run: cmake --install build/release
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Copy-Item LICENSE dist/LICENSE.txt
+          Rename-Item dist Calculator
+          Compress-Archive Calculator "$env:PACKAGE.zip"
+
+      # Qt iki mimariyi birden içerir; ditto yalnızca gerekeni bırakır, imza da yenilenir.
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir dmg
+          ditto --arch ${{ matrix.osx }} dist/Calculator.app dmg/Calculator.app
+          codesign --force --deep --sign - dmg/Calculator.app
+          codesign --verify --deep --strict dmg/Calculator.app
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Calculator -srcfolder dmg -format UDZO "$PACKAGE.dmg"
+
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          cp LICENSE dist/
+          mv dist Calculator
+          tar czf "$PACKAGE.tar.gz" Calculator
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Calculator-${{ matrix.name }}
-          path: dist
+          name: ${{ env.PACKAGE }}
+          path: |
+            ${{ env.PACKAGE }}.*
+          if-no-files-found: error
+
+  # Etiket gönderilince taslak sürüm hazırlar; yayınlamak elle yapılır.
+  release:
+    needs: desktop
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" packages/* --repo "$GITHUB_REPOSITORY" --title "Calculator ${GITHUB_REF_NAME#v}" --generate-notes --draft

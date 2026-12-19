@@ -42,7 +42,7 @@ AbstractButton {
                 font.pixelSize: 12
             }
             Text {
-                text: root.date.toLocaleDateString(Qt.locale(), Locale.LongFormat)
+                text: root.date.toLocaleDateString(Qt.locale(Qt.uiLanguage), Locale.LongFormat)
                 color: Theme.text
                 font.pixelSize: 16
                 font.weight: Font.Medium
@@ -80,7 +80,7 @@ AbstractButton {
                 Text {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: Qt.locale().standaloneMonthName(grid.month) + " " + grid.year
+                    text: Qt.locale(Qt.uiLanguage).standaloneMonthName(grid.month) + " " + grid.year
                     color: Theme.text
                     font.pixelSize: 15
                     font.weight: Font.DemiBold
@@ -110,7 +110,7 @@ AbstractButton {
                 Layout.fillWidth: true
                 // Hücreler yüksekliğini ızgaradan alır; ızgaranınki açıkça verilmeli.
                 Layout.preferredHeight: 6 * 36
-                locale: Qt.locale()
+                locale: Qt.locale(Qt.uiLanguage)
                 onClicked: (date) => {
                     root.picked(date)
                     picker.close()

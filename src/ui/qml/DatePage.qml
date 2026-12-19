@@ -94,9 +94,9 @@ Item {
                             Layout.fillWidth: true
                             columns: 3
                             uniformCellWidths: true
-                            Stat { Layout.fillWidth: true; value: page.dates.totalDays.toLocaleString(Qt.locale(), 'f', 0); caption: qsTr("days") }
-                            Stat { Layout.fillWidth: true; value: page.dates.weeks.toLocaleString(Qt.locale(), 'f', 0); caption: qsTr("weeks") }
-                            Stat { Layout.fillWidth: true; value: page.dates.weekdays.toLocaleString(Qt.locale(), 'f', 0); caption: qsTr("weekdays") }
+                            Stat { Layout.fillWidth: true; value: page.dates.totalDays.toLocaleString(Qt.locale(Qt.uiLanguage), 'f', 0); caption: qsTr("days") }
+                            Stat { Layout.fillWidth: true; value: page.dates.weeks.toLocaleString(Qt.locale(Qt.uiLanguage), 'f', 0); caption: qsTr("weeks") }
+                            Stat { Layout.fillWidth: true; value: page.dates.weekdays.toLocaleString(Qt.locale(Qt.uiLanguage), 'f', 0); caption: qsTr("weekdays") }
                         }
                     }
                 }
@@ -154,7 +154,7 @@ Item {
                         spacing: 2
                         Text { text: qsTr("Result"); color: Theme.textMuted; font.pixelSize: 12 }
                         Text {
-                            text: page.dates.resultDate.toLocaleDateString(Qt.locale(), "d MMMM yyyy, dddd")
+                            text: page.dates.resultDate.toLocaleDateString(Qt.locale(Qt.uiLanguage), "d MMMM yyyy, dddd")
                             color: Theme.accent
                             font.pixelSize: 22
                             font.weight: Font.DemiBold
