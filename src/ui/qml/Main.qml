@@ -15,7 +15,7 @@ ApplicationWindow {
     visible: true
     // Mobilde durum çubuğunun arkası da boyanır; içerik güvenli alanda kalır.
     flags: app.isMobile ? Qt.Window | Qt.ExpandedClientAreaHint | Qt.NoTitleBarBackgroundHint : Qt.Window
-    title: qsTr("Calculator")
+    title: "Calcista"
     color: Theme.background
 
     readonly property bool wide: width >= 820

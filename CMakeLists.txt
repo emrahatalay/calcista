@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(MyCalculator
-    VERSION 1.0.0
+project(Calcista
+    VERSION 1.1.0
     DESCRIPTION "Advanced cross-platform calculator"
     LANGUAGES CXX)
 

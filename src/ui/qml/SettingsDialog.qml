@@ -221,7 +221,7 @@ Popup {
                 Section { text: qsTr("About") }
                 Text {
                     Layout.fillWidth: true
-                    text: qsTr("Calculator %1").arg(root.app.version)
+                    text: "Calcista " + root.app.version
                     color: Theme.textMuted
                     font.pixelSize: 13
                 }

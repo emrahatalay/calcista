@@ -1,36 +1,35 @@
-qt_add_executable(MyCalculator
+qt_add_executable(Calcista
     main.cpp
     LanguageManager.cpp LanguageManager.h
 )
 
 # QML dosyaları kitaplıkta durduğundan, statik derlemede (iOS) gereken Qt
 # eklentilerinin bulunması için tarayıcıya klasör ayrıca bildirilir.
-set_target_properties(MyCalculator PROPERTIES
+set_target_properties(Calcista PROPERTIES
     QT_QML_IMPORT_SCANNER_EXTRA_ROOT_PATHS "${PROJECT_SOURCE_DIR}/src/ui/qml"
-    OUTPUT_NAME "Calculator"
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
-    MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.mycalculator"
-    MACOSX_BUNDLE_BUNDLE_NAME "Calculator"
+    MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.emrahatalay.calcista"
+    MACOSX_BUNDLE_BUNDLE_NAME "Calcista"
     MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}"
-    XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "io.github.mycalculator"
+    XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "io.github.emrahatalay.calcista"
 )
-target_compile_definitions(MyCalculator PRIVATE CALC_VERSION="${PROJECT_VERSION}")
-target_link_libraries(MyCalculator PRIVATE
+target_compile_definitions(Calcista PRIVATE CALC_VERSION="${PROJECT_VERSION}")
+target_link_libraries(Calcista PRIVATE
     calc_application calc_infrastructure calc_uiplugin
     Qt6::Quick Qt6::QuickControls2 Qt6::Svg)
-calc_set_warnings(MyCalculator)
+calc_set_warnings(Calcista)
 
-qt_add_translations(MyCalculator
+qt_add_translations(Calcista
     TS_FILE_DIR ${PROJECT_SOURCE_DIR}/i18n
-    SOURCE_TARGETS MyCalculator calc_application calc_ui
+    SOURCE_TARGETS Calcista calc_application calc_ui
     RESOURCE_PREFIX /i18n
     MERGE_QT_TRANSLATIONS
     QT_TRANSLATION_CATALOGS qtbase
     LUPDATE_OPTIONS -no-obsolete -locations none)
 
-qt_add_resources(MyCalculator "app_icons"
+qt_add_resources(Calcista "app_icons"
     PREFIX "/"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}"
     FILES icons/app-icon.png)
@@ -38,20 +37,20 @@ qt_add_resources(MyCalculator "app_icons"
 if(APPLE AND NOT IOS)
     set(MACOSX_BUNDLE_ICON_FILE AppIcon.icns)
     set(icns "${CMAKE_CURRENT_SOURCE_DIR}/icons/AppIcon.icns")
-    target_sources(MyCalculator PRIVATE "${icns}")
+    target_sources(Calcista PRIVATE "${icns}")
     set_source_files_properties("${icns}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-    set_target_properties(MyCalculator PROPERTIES MACOSX_BUNDLE_ICON_FILE AppIcon.icns)
+    set_target_properties(Calcista PROPERTIES MACOSX_BUNDLE_ICON_FILE AppIcon.icns)
 endif()
 
 if(WIN32)
-    target_sources(MyCalculator PRIVATE platform/windows/app.rc)
+    target_sources(Calcista PRIVATE platform/windows/app.rc)
 endif()
 
 if(IOS)
     set(assets "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/Assets.xcassets")
-    target_sources(MyCalculator PRIVATE "${assets}")
+    target_sources(Calcista PRIVATE "${assets}")
     set_source_files_properties("${assets}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-    set_target_properties(MyCalculator PROPERTIES
+    set_target_properties(Calcista PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/Info.plist.in"
         XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME AppIcon
         XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1,2"
@@ -59,18 +58,18 @@ if(IOS)
 endif()
 
 if(ANDROID)
-    set_target_properties(MyCalculator PROPERTIES
+    set_target_properties(Calcista PROPERTIES
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/platform/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 1
+        QT_ANDROID_VERSION_CODE 2
         QT_ANDROID_TARGET_SDK_VERSION 36
         QT_ANDROID_MIN_SDK_VERSION 28)
 endif()
 
 # Mobil paketleri Xcode ve androiddeployqt üretir; kurulum adımı masaüstü içindir.
 if(NOT IOS AND NOT ANDROID)
-    install(TARGETS MyCalculator BUNDLE DESTINATION . RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-    qt_generate_deploy_qml_app_script(TARGET MyCalculator OUTPUT_SCRIPT deploy_script)
+    install(TARGETS Calcista BUNDLE DESTINATION . RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    qt_generate_deploy_qml_app_script(TARGET Calcista OUTPUT_SCRIPT deploy_script)
     install(SCRIPT ${deploy_script})
     # Visual C++ çalışma zamanı pakete eklenir; kullanıcının ayrıca kurması gerekmez.
     if(MSVC)

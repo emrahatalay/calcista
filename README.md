@@ -2,7 +2,7 @@
 
 <img src="app/icons/app-icon.png" width="96" alt="">
 
-# Calculator
+# Calcista
 
 A modern calculator for Windows, macOS, Linux, Android and iOS.<br>Built with Qt 6 and C++20 from a single code base.
 
@@ -20,14 +20,14 @@ A modern calculator for Windows, macOS, Linux, Android and iOS.<br>Built with Qt
 
 | System | Intel / AMD (x64) | ARM64 |
 |---|---|---|
-| **Windows** 10 (1809+), 11 | [x64 .zip](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Windows-x64.zip) | [ARM64 .zip (Windows 11)](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Windows-arm64.zip) |
-| **macOS** 14.4+ | [Intel .dmg](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-macOS-x64.dmg) | [Apple silicon (M series) .dmg](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-macOS-arm64.dmg) |
-| **Linux** (Ubuntu 24.04+) | [x64 .tar.gz](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Linux-x64.tar.gz) | [ARM64 .tar.gz](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Linux-arm64.tar.gz) |
-| **Android** 9+ | – | [ARM64 .apk](https://github.com/emrahatalay/calcista/releases/latest/download/Calculator-Android-arm64.apk) |
+| **Windows** 10 (1809+), 11 | [x64 .zip](https://github.com/emrahatalay/calcista/releases/latest/download/Calcista-Windows-x64.zip) | [ARM64 .zip (Windows 11)](https://github.com/emrahatalay/calcista/releases/latest/download/Calcista-Windows-arm64.zip) |
+| **macOS** 14.4+ | [Intel .dmg](https://github.com/emrahatalay/calcista/releases/latest/download/Calcista-macOS-x64.dmg) | [Apple silicon (M series) .dmg](https://github.com/emrahatalay/calcista/releases/latest/download/Calcista-macOS-arm64.dmg) |
+| **Linux** (Ubuntu 24.04+) | [x64 .tar.gz](https://github.com/emrahatalay/calcista/releases/latest/download/Calcista-Linux-x64.tar.gz) | [ARM64 .tar.gz](https://github.com/emrahatalay/calcista/releases/latest/download/Calcista-Linux-arm64.tar.gz) |
+| **Android** 9+ | – | [ARM64 .apk](https://github.com/emrahatalay/calcista/releases/latest/download/Calcista-Android-arm64.apk) |
 
-- **Windows:** extract the zip and run `bin\Calculator.exe`. If SmartScreen appears, choose *More info → Run anyway*.
+- **Windows:** extract the zip and run `bin\Calcista.exe`. If SmartScreen appears, choose *More info → Run anyway*.
 - **macOS:** drag the app to Applications. The app is not notarized by Apple, so the first launch is blocked; allow it under *System Settings → Privacy & Security → Open Anyway*.
-- **Linux:** extract the archive and run `bin/Calculator`. If it does not start, install the missing system libraries:
+- **Linux:** extract the archive and run `bin/Calcista`. If it does not start, install the missing system libraries:
   `sudo apt install libopengl0 libegl1 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxkbcommon-x11-0`
 - **iOS:** there is no ready-made package; build it with Xcode as described below.
 

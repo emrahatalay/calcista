@@ -10,7 +10,7 @@
         <string>tr</string>
     </array>
     <key>CFBundleDisplayName</key>
-    <string>Calculator</string>
+    <string>Calcista</string>
     <key>CFBundleName</key>
     <string>${MACOSX_BUNDLE_BUNDLE_NAME}</string>
     <key>CFBundleExecutable</key>

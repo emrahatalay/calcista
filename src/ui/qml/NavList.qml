@@ -16,7 +16,7 @@ ColumnLayout {
     Text {
         Layout.margins: 12
         Layout.bottomMargin: 8
-        text: qsTr("Calculator")
+        text: "Calcista"
         color: Theme.text
         font.pixelSize: 22
         font.weight: Font.Bold

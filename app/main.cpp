@@ -4,6 +4,7 @@
 #include <AppSettings.h>
 #include <JsonHistoryRepository.h>
 #include <JsonVariableRepository.h>
+#include <LegacyData.h>
 #include <QSettingsStore.h>
 
 #include <QGuiApplication>
@@ -17,12 +18,14 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    QGuiApplication::setOrganizationName(QStringLiteral("MyCalculator"));
-    QGuiApplication::setOrganizationDomain(QStringLiteral("mycalculator.github.io"));
-    QGuiApplication::setApplicationName(QStringLiteral("Calculator"));
+    QGuiApplication::setOrganizationName(QStringLiteral("Calcista"));
+    QGuiApplication::setOrganizationDomain(QStringLiteral("emrahatalay.github.io"));
+    QGuiApplication::setApplicationName(QStringLiteral("Calcista"));
     QGuiApplication::setApplicationVersion(QStringLiteral(CALC_VERSION));
     QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/app-icon.png")));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
+
+    calc::infra::importLegacyData();
 
     // Bileşim kökü: altyapı burada seçilir, üst katmanlara yalnızca arayüzleri gider.
     calc::infra::QSettingsStore settingsStore;

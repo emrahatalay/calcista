@@ -66,17 +66,20 @@
     <message numerus="yes">
         <source>%n year(s)</source>
         <translation>
-            <numerusform>%n yıl</numerusform></translation>
+            <numerusform>%n yıl</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>%n month(s)</source>
         <translation>
-            <numerusform>%n ay</numerusform></translation>
+            <numerusform>%n ay</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>%n day(s)</source>
         <translation>
-            <numerusform>%n gün</numerusform></translation>
+            <numerusform>%n gün</numerusform>
+        </translation>
     </message>
     <message>
         <source>days</source>
@@ -259,10 +262,6 @@ Sonra kullan: π×r^2</translation>
 <context>
     <name>Main</name>
     <message>
-        <source>Calculator</source>
-        <translation>Hesap Makinesi</translation>
-    </message>
-    <message>
         <source>Standard</source>
         <translation>Standart</translation>
     </message>
@@ -301,10 +300,6 @@ Sonra kullan: π×r^2</translation>
 </context>
 <context>
     <name>NavList</name>
-    <message>
-        <source>Calculator</source>
-        <translation>Hesap Makinesi</translation>
-    </message>
     <message>
         <source>Settings</source>
         <translation>Ayarlar</translation>
@@ -438,10 +433,6 @@ Sonra kullan: π×r^2</translation>
     <message>
         <source>Enter: calculate · Esc: clear · %1C: copy result · %1V: paste · %1 1…6: switch mode · %1H: history</source>
         <translation>Enter: hesapla · Esc: temizle · %1C: sonucu kopyala · %1V: yapıştır · %1 1…6: mod değiştir · %1H: geçmiş</translation>
-    </message>
-    <message>
-        <source>Calculator %1</source>
-        <translation>Hesap Makinesi %1</translation>
     </message>
     <message>
         <source>About</source>
