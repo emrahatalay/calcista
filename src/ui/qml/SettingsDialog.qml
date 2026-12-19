@@ -225,6 +225,7 @@ Popup {
                     color: Theme.textMuted
                     font.pixelSize: 13
                 }
+                AuthorLink { Layout.fillWidth: true }
             }
         }
     }

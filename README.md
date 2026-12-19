@@ -1,38 +1,40 @@
-# Hesap Makinesi
+# Calculator
+
+**English** | [Türkçe](README.tr.md)
 
 [![Build](https://github.com/emrahatalay/my-calculator/actions/workflows/build.yml/badge.svg)](https://github.com/emrahatalay/my-calculator/actions/workflows/build.yml)
 
-Qt 6 ve C++20 ile yazılmış, Windows, macOS, Linux, Android ve iOS için tek kod tabanlı hesap makinesi.
+A calculator written in Qt 6 and C++20, with a single code base for Windows, macOS, Linux, Android and iOS.
 
-## Özellikler
+## Features
 
-- **Standart ve bilimsel:** ifadeyi bütün olarak yazma, canlı önizleme, ondalıkta kesin sonuç (0,1 + 0,2 = 0,3), değişkenler (`r=5`), `Ans`, bellek tuşları
-- **Programcı:** HEX/DEC/OCT/BIN, 8–64 bit, işaretli/işaretsiz, bit düzenleme
-- **Grafik:** birden çok fonksiyon, kaydırma, yakınlaştırma, değer okuma
-- **Birim çevirici:** 12 kategori
-- **Tarih:** iki tarih arası fark, gün/ay/yıl ekleme ve çıkarma
-- Aranabilir kalıcı geçmiş, açık/koyu tema, 6 vurgu rengi, Türkçe ve İngilizce, tam klavye desteği
-- İnternet bağlantısı gerektirmez
+- **Standard and scientific:** whole-expression entry, live preview, exact decimals (0.1 + 0.2 = 0.3), variables (`r=5`), `Ans`, memory keys
+- **Programmer:** HEX/DEC/OCT/BIN, 8–64 bit, signed/unsigned, bit editing
+- **Graphing:** multiple functions, panning, zooming, value tracing
+- **Unit converter:** 12 categories
+- **Date:** difference between two dates, adding and subtracting days/months/years
+- Searchable persistent history, light/dark theme, 6 accent colors, English and Turkish, full keyboard support
+- Works without an internet connection
 
-## Mimari
+## Architecture
 
 ```
-app             başlangıç noktası, bağımlılıkların kurulması, platform dosyaları
- ├─ ui              QML arayüzü
- ├─ infrastructure  JSON dosyaları ve QSettings (arayüzleri uygular)
- └─ application     denetleyiciler, modeller, port arayüzleri
-      └─ core           Qt'den bağımsız saf C++: Decimal, ayrıştırıcı, hesaplama
+app             entry point, dependency wiring, platform files
+ ├─ ui              QML user interface
+ ├─ infrastructure  JSON files and QSettings (implements the ports)
+ └─ application     controllers, models, port interfaces
+      └─ core           pure C++ without Qt: Decimal, parser, evaluation
 ```
 
-Bağımlılıklar yalnızca içeriye doğrudur; `core` hiçbir şeye, `application` yalnızca `core`'a bağlıdır.
+Dependencies only point inwards: `core` depends on nothing, and `application` depends only on `core`.
 
-## Derleme
+## Building
 
-Gerekenler: CMake 3.25+, Ninja, C++20 derleyicisi, Qt 6.9+ (6.12.1 ile denendi; Qt Declarative, Svg, Linguist Tools).
+Requirements: CMake 3.25+, Ninja, a C++20 compiler, Qt 6.9+ (tried with 6.12.1; Qt Declarative, Svg, Linguist Tools).
 
-### Masaüstü
+### Desktop
 
-`QT_ROOT`, Qt kitinin klasörüdür (ör. `~/Qt/6.12.1/macos`, `C:\Qt\6.12.1\msvc2022_64`, `~/Qt/6.12.1/gcc_64`).
+`QT_ROOT` is the folder of the Qt kit (e.g. `~/Qt/6.12.1/macos`, `C:\Qt\6.12.1\msvc2022_64`, `~/Qt/6.12.1/gcc_64`).
 
 ```bash
 export QT_ROOT=~/Qt/6.12.1/macos
@@ -43,46 +45,46 @@ cmake --install build/release --prefix dist
 
 ### Android
 
-Gerekenler: Android SDK 36, NDK 27, JDK 17+.
+Requirements: Android SDK 36, NDK 27, JDK 17+.
 
 ```bash
 ~/Qt/6.12.1/android_arm64_v8a/bin/qt-cmake -S . -B build/android -G Ninja \
   -DQT_HOST_PATH=$HOME/Qt/6.12.1/macos -DCMAKE_BUILD_TYPE=Release \
   -DANDROID_SDK_ROOT=$ANDROID_SDK_ROOT -DANDROID_NDK_ROOT=$ANDROID_NDK_ROOT
-cmake --build build/android --target apk    # mağaza için: --target aab
+cmake --build build/android --target apk    # for the store: --target aab
 ```
 
-Çıkan APK imzasızdır; dağıtmadan önce kendi anahtarınla imzala.
+The resulting APK is unsigned; sign it with your own key before distributing it.
 
-### iOS (macOS ve Xcode gerekir)
+### iOS (requires macOS and Xcode)
 
 ```bash
-# Simülatör
+# Simulator
 ~/Qt/6.12.1/ios_simulator_arm64/bin/qt-cmake -S . -B build/ios-simulator \
   -DQT_HOST_PATH=$HOME/Qt/6.12.1/macos -DCMAKE_OSX_SYSROOT=iphonesimulator
 cmake --build build/ios-simulator --config Debug
 
-# Cihaz
+# Device
 ~/Qt/6.12.1/ios_device/bin/qt-cmake -S . -B build/ios \
-  -DQT_HOST_PATH=$HOME/Qt/6.12.1/macos -DCMAKE_XCODE_ATTRIBUTE_DEVELOPMENT_TEAM=<TAKIM_KODU>
+  -DQT_HOST_PATH=$HOME/Qt/6.12.1/macos -DCMAKE_XCODE_ATTRIBUTE_DEVELOPMENT_TEAM=<TEAM_ID>
 cmake --build build/ios --config Release
 ```
 
-CMake dosyaları değiştiyse iOS derlemesini iki kez çalıştır: Xcode ilkinde projeyi yeniler.
+If the CMake files have changed, run the iOS build twice: the first run only regenerates the Xcode project.
 
-## Çeviriler
+## Translations
 
 ```bash
 cmake --build build/release --target update_translations
 ```
 
-Ardından `i18n/MyCalculator_tr.ts` dosyasını düzenle.
+Then edit `i18n/MyCalculator_tr.ts`.
 
-## Yayınlamadan önce
+## Before publishing your own build
 
-- `io.github.mycalculator` yer tutucu bir kimliktir. Kendi kimliğinle değiştir: `app/CMakeLists.txt` ve `app/platform/android/AndroidManifest.xml`.
-- Qt, LGPLv3 ile kullanılıyor. iOS'ta Qt statik bağlandığı için kapalı kaynak dağıtımda LGPL yükümlülüklerini ya da ticari lisansı değerlendir.
+- `io.github.mycalculator` is a placeholder identifier. Replace it with your own in `app/CMakeLists.txt` and `app/platform/android/AndroidManifest.xml`.
+- Qt is used under the LGPLv3. Qt is linked statically on iOS, so for closed-source distribution consider your LGPL obligations or a commercial license.
 
-## Lisans
+## License
 
-Kod [MIT lisansı](LICENSE) ile dağıtılır. Qt ayrı bir bileşendir ve kendi lisansına (LGPLv3) tabidir.
+The code is distributed under the [MIT License](LICENSE). Qt is a separate component under its own license (LGPLv3).

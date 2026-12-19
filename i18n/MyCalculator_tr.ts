@@ -2,6 +2,13 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr" sourcelanguage="en">
 <context>
+    <name>AuthorLink</name>
+    <message>
+        <source>Open the GitHub profile of %1</source>
+        <translation>%1 adlı kişinin GitHub profilini aç</translation>
+    </message>
+</context>
+<context>
     <name>CalculatorPage</name>
     <message>
         <source>Copy result</source>

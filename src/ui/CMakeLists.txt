@@ -30,7 +30,10 @@ qt_add_qml_module(calc_ui
         qml/AppComboBox.qml
         qml/AppSwitch.qml
         qml/AppTextField.qml
+        qml/AuthorLink.qml
         qml/Card.qml
+    RESOURCES
+        images/author.png
 )
 target_link_libraries(calc_ui PRIVATE calc_application Qt6::Quick Qt6::QuickControls2)
 calc_set_warnings(calc_ui)
